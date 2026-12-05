@@ -216,3 +216,23 @@ input { font: inherit; }
 .banner p { margin: 6px 0; }
 .banner .link-btn { display: block; margin-left: auto; padding: 6px 0; }
 @media (prefers-color-scheme: dark) { .banner { background: #3a3000; color: #ffe79a; } }
+
+/* ---- 로그인 ---- */
+body.logged-out .tabbar { display: none; }
+.login { text-align: center; padding-top: 12vh; }
+.login .logo { width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 18px; background: var(--accent); color: #fff; font-size: 40px; font-weight: 800; display: grid; place-items: center; }
+.login h1 { margin: 0 0 8px; font-size: 28px; }
+.login .sub { line-height: 1.6; margin-bottom: 18px; }
+.login input {
+  display: block; width: 100%; padding: 14px 16px; margin-bottom: 12px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--text); font-size: 17px; outline: none; text-align: center;
+  -webkit-user-select: text; user-select: text;
+}
+.login .primary { width: 100%; margin-bottom: 8px; }
+.login .primary:disabled { opacity: .5; }
+.menu .account { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--sub); }
+.menu .account b { color: var(--text); font-weight: 600; }
+
+.login .secondary { width: 100%; margin-bottom: 8px; padding: 14px 22px; border-radius: 14px; background: var(--card); color: var(--accent); font-weight: 700; }
+.login .secondary:disabled { opacity: .5; }
+.login .note { background: var(--card); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; text-align: left; margin-top: 12px; }

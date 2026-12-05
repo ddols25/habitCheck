@@ -17,8 +17,26 @@
 </head>
 <body>
 <div id="app">
+  <!-- 로그인 -->
+  <section id="view-login" class="view">
+    <div class="login">
+      <div class="logo">✓</div>
+      <h1>습관체크</h1>
+      <p id="setupMsg" class="sub hidden">DB 연결 설정(config.js)이 아직 비어 있어요.</p>
+      <form id="loginForm" class="hidden">
+        <p class="sub">로그인하면 기록이 DB에 저장되고<br>어느 기기에서든 같은 기록을 볼 수 있어요.</p>
+        <input id="lEmail" type="email" required placeholder="이메일" autocomplete="username" inputmode="email">
+        <input id="lPw" type="password" required minlength="6" placeholder="비밀번호 (6자 이상)" autocomplete="current-password">
+        <button class="primary" type="submit" data-mode="in">로그인</button>
+        <button class="secondary" type="submit" data-mode="up">처음이에요 · 가입하기</button>
+        <button type="button" class="link-btn" id="forgotPw">비밀번호를 잊었어요</button>
+        <p id="loginNote" class="note hidden"></p>
+      </form>
+    </div>
+  </section>
+
   <!-- 오늘 -->
-  <section id="view-today" class="view active">
+  <section id="view-today" class="view">
     <header class="top">
       <button class="icon-btn" id="prevDay" aria-label="이전 날">‹</button>
       <div class="date-wrap">
@@ -28,9 +46,8 @@
       <button class="icon-btn" id="nextDay" aria-label="다음 날">›</button>
     </header>
     <div id="safariBanner" class="banner hidden">
-      <b>홈 화면 앱으로 사용하세요</b>
-      <p>iPhone에서는 Safari와 홈 화면 앱의 기록이 <u>따로 저장</u>돼요. 공유 버튼 → <b>홈 화면에 추가</b> 후 그 앱에서만 체크하세요.</p>
-      <p>Safari에서 이미 입력한 기록이 있다면: 관리 탭 → <b>백업 파일 내보내기</b> → 홈 화면 앱의 관리 탭 → <b>백업 파일 불러오기</b></p>
+      <b>홈 화면에 추가해서 쓰세요</b>
+      <p>공유 버튼 → <b>홈 화면에 추가</b>. 기록은 DB에 저장돼서 홈 화면 앱에서도 그대로 보여요. 단, 홈 화면 앱에서는 처음 한 번 다시 로그인해야 해요.</p>
       <button class="link-btn" id="bannerClose">닫기</button>
     </div>
     <div class="summary card">
@@ -80,13 +97,19 @@
   <section id="view-manage" class="view">
     <header class="top"><h1>습관 관리</h1><button class="icon-btn plus" data-action="add" aria-label="추가">+</button></header>
     <ul id="manageList" class="manage-list"></ul>
+    <h2 class="section-title">계정</h2>
+    <div class="card menu">
+      <div class="account">로그인: <b id="accountEmail"></b></div>
+      <button id="syncBtn">DB에서 다시 불러오기</button>
+      <button id="logoutBtn" class="danger">로그아웃</button>
+    </div>
     <h2 class="section-title">데이터</h2>
     <div class="card menu">
       <button id="exportBtn">백업 파일 내보내기</button>
       <label class="file-btn">백업 파일 불러오기<input type="file" id="importInput" accept="application/json,.json"></label>
       <button id="resetBtn" class="danger">모든 데이터 삭제</button>
     </div>
-    <p class="hint">데이터는 이 기기의 브라우저에만 저장돼요. Safari 공유 버튼 → <b>홈 화면에 추가</b>로 앱처럼 쓰시고, 가끔 백업해 두세요.</p>
+    <p class="hint">습관과 체크 기록은 DB(Supabase)에 저장돼요. 같은 이메일로 로그인하면 어느 기기에서든 같은 기록이 보여요.</p>
   </section>
 
   <nav class="tabbar">
@@ -126,6 +149,8 @@
 </div>
 
 <div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
