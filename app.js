@@ -405,6 +405,22 @@ document.addEventListener('visibilitychange', () => {
 
 renderAll();
 
+// iOS는 Safari 탭과 홈 화면 앱의 저장소가 분리됨 → Safari에서 열면 안내 배너
+(function safariNotice() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('habitcheck.bannerClosed') === '1'; } catch (e) {}
+  if (ios && !standalone && !dismissed) $('safariBanner').classList.remove('hidden');
+  $('bannerClose').onclick = () => {
+    $('safariBanner').classList.add('hidden');
+    try { localStorage.setItem('habitcheck.bannerClosed', '1'); } catch (e) {}
+  };
+})();
+
+// 브라우저가 저장소를 임의로 비우지 않도록 영구 저장 요청
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
