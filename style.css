@@ -180,7 +180,7 @@ input { font: inherit; }
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--safe-b) + 90px); transform: translateX(-50%) translateY(20px);
   background: rgba(40,40,40,.92); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 14px;
-  opacity: 0; pointer-events: none; transition: all .25s; z-index: 30; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: all .25s; z-index: 30; max-width: calc(100% - 32px); text-align: center;
 }
 .toast.show { opacity: 1; transform: translateX(-50%); }
 

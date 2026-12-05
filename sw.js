@@ -1,5 +1,5 @@
 // 오프라인 지원: 앱 파일만 네트워크 우선 + 캐시. DB(Supabase) 요청은 절대 캐시하지 않음
-const CACHE = 'habitcheck-v5';
+const CACHE = 'habitcheck-v6';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN = 'https://cdn.jsdelivr.net/';
 

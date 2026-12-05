@@ -81,7 +81,8 @@ async function mutate(apply, remote) {
   try { await remote(); return true; }
   catch (e) {
     console.error(e);
-    toast('저장하지 못했어요. 네트워크를 확인해 주세요');
+    const detail = e && (e.code || e.message) ? ` (${[e.code, e.message].filter(Boolean).join(' ').slice(0, 80)})` : '';
+    toast('저장하지 못했어요' + detail, 6000);
     try { await pull(); } catch { state = JSON.parse(snapshot); saveCache(); renderAll(); }
     return false;
   } finally { pending--; }
@@ -586,10 +587,10 @@ document.querySelectorAll('.tabbar button').forEach(b => b.addEventListener('cli
 
 function renderAll() { renderToday(); renderStats(); renderManage(); }
 
-function toast(msg) {
+function toast(msg, ms = 2200) {
   const t = $('toast');
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms);
 }
 
 // 앱으로 돌아오면: 날짜 바뀜 반영 + 다른 기기에서 바뀐 내용 DB에서 다시 읽기
