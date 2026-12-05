@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="습관체크">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>습관체크</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 오늘 -->
+  <section id="view-today" class="view active">
+    <header class="top">
+      <button class="icon-btn" id="prevDay" aria-label="이전 날">‹</button>
+      <div class="date-wrap">
+        <div id="dateLabel" class="date-label"></div>
+        <button id="goToday" class="link-btn hidden">오늘로</button>
+      </div>
+      <button class="icon-btn" id="nextDay" aria-label="다음 날">›</button>
+    </header>
+    <div class="summary card">
+      <svg class="ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+      </svg>
+      <div class="summary-text">
+        <div class="pct" id="pctText">0%</div>
+        <div class="sub" id="countText">0 / 0 완료</div>
+        <div class="sub" id="cheerText"></div>
+      </div>
+    </div>
+    <ul id="todayList" class="habit-list"></ul>
+    <div id="todayEmpty" class="empty hidden">
+      <p>아직 등록된 습관이 없어요.</p>
+      <button class="primary" data-action="add">+ 첫 습관 추가하기</button>
+    </div>
+  </section>
+
+  <!-- 통계 -->
+  <section id="view-stats" class="view">
+    <header class="top"><h1>현황</h1></header>
+    <div class="segment" id="modeSeg">
+      <button data-mode="week" class="sel">주간</button>
+      <button data-mode="month">월간</button>
+    </div>
+    <div class="card">
+      <div class="month-nav">
+        <button class="icon-btn" id="prevPeriod">‹</button>
+        <div id="periodLabel"></div>
+        <button class="icon-btn" id="nextPeriod">›</button>
+      </div>
+      <div class="cal-head"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="calendar" class="calendar"></div>
+      <div class="legend"><span>0%</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>100%</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="card stat"><div class="big" id="statRate">-</div><div class="sub" id="statCount">기간 달성률</div></div>
+      <div class="card stat"><div class="big" id="statPerfect">-</div><div class="sub">모두 완료한 날</div></div>
+    </div>
+    <h2 class="section-title" id="habitStatsTitle">습관별 현황</h2>
+    <ul id="habitStats" class="stat-list"></ul>
+  </section>
+
+  <!-- 설정 / 관리 -->
+  <section id="view-manage" class="view">
+    <header class="top"><h1>습관 관리</h1><button class="icon-btn plus" data-action="add" aria-label="추가">+</button></header>
+    <ul id="manageList" class="manage-list"></ul>
+    <h2 class="section-title">데이터</h2>
+    <div class="card menu">
+      <button id="exportBtn">백업 파일 내보내기</button>
+      <label class="file-btn">백업 파일 불러오기<input type="file" id="importInput" accept="application/json,.json"></label>
+      <button id="resetBtn" class="danger">모든 데이터 삭제</button>
+    </div>
+    <p class="hint">데이터는 이 기기의 브라우저에만 저장돼요. Safari 공유 버튼 → <b>홈 화면에 추가</b>로 앱처럼 쓰시고, 가끔 백업해 두세요.</p>
+  </section>
+
+  <nav class="tabbar">
+    <button data-tab="today" class="active"><span class="ti">✓</span>오늘</button>
+    <button data-tab="stats"><span class="ti">▦</span>현황</button>
+    <button data-tab="manage"><span class="ti">☰</span>관리</button>
+  </nav>
+</div>
+
+<!-- 습관 편집 시트 -->
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+  <div class="sheet-backdrop" data-close></div>
+  <form class="sheet-panel" id="habitForm">
+    <div class="sheet-head">
+      <button type="button" class="link-btn" data-close>취소</button>
+      <b id="sheetTitle">새 습관</b>
+      <button type="submit" class="link-btn strong">저장</button>
+    </div>
+    <label class="field">
+      <span>이름</span>
+      <input id="fName" maxlength="30" placeholder="예: 물 2L 마시기" required autocomplete="off">
+    </label>
+    <div class="field">
+      <span>아이콘</span>
+      <div id="emojiPicker" class="chips emoji"></div>
+    </div>
+    <div class="field">
+      <span>색상</span>
+      <div id="colorPicker" class="chips colors"></div>
+    </div>
+    <div class="field">
+      <span>반복 요일</span>
+      <div id="dayPicker" class="chips days"></div>
+    </div>
+    <button type="button" id="deleteHabit" class="danger-full hidden">이 습관 삭제</button>
+  </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
